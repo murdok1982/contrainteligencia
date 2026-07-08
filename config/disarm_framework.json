@@ -1,0 +1,154 @@
+{
+  "framework": "DISARM - Disinformation Analysis and Risk Management",
+  "version": "2.0",
+  "description": "Taxonomía de TTPs para operaciones de información (equivalente MITRE ATT&CK para guerra cognitiva)",
+  "tacticas": {
+    "planificar": "Planificación y preparación de operaciones de información",
+    "preparar_activos": "Preparación de activos y canales de distribución",
+    "ejecutar": "Ejecución de la operación de información",
+    "amplificar": "Amplificación del mensaje mediante redes inauténticas",
+    "explotar": "Explotación de plataformas y audiencias",
+    "medir": "Medición de efectividad de la operación"
+  },
+  "tecnicas": {
+    "T1503": {
+      "nombre": "Amplificación de grietas sociales existentes",
+      "tactica": "ejecutar",
+      "descripcion": "Explota divisiones étnicas, raciales, políticas o económicas preexistentes para polarizar a la población.",
+      "indicadores": [
+        "Lenguaje que enfatiza 'nosotros vs ellos'",
+        "Referencias a agravios históricos",
+        "Simplificación de problemas complejos en términos maniqueos"
+      ],
+      "ejemplos": [
+        "Acusaciones de corrupción sin pruebas dirigidas a grupos específicos",
+        "Narrativas que presentan a inmigrantes como amenaza existencial"
+      ],
+      "severidad": "ALTA"
+    },
+    "T1544": {
+      "nombre": "Creación de falsas equivalencias morales",
+      "tactica": "ejecutar",
+      "descripcion": "Equipara posiciones morales desiguales como si fueran equivalentes, diluyendo la responsabilidad.",
+      "indicadores": [
+        "Estructura 'ambos bandos son iguales'",
+        "Comparaciones falsas entre acciones desproporcionadas",
+        "Uso de 'whataboutism' estructurado"
+      ],
+      "severidad": "MEDIA"
+    },
+    "T1521": {
+      "nombre": "Infiltración de narrativas mediante desvío de atención",
+      "tactica": "ejecutar",
+      "descripcion": "Introduce temas irrelevantes para desviar la atención de discusiones sustantivas. Whataboutism organizado.",
+      "indicadores": [
+        "Respuestas que no abordan el tema principal",
+        "Introducción de críticas contra el acusador",
+        "Cambio repentino de marco de referencia"
+      ],
+      "severidad": "MEDIA"
+    },
+    "T1422": {
+      "nombre": "Lenguaje hiperbólico para minar confianza institucional",
+      "tactica": "ejecutar",
+      "descripcion": "Usa exageraciones y catastrofismo para erosionar la confianza en instituciones democráticas.",
+      "indicadores": [
+        "Términos como 'régimen', 'dictadura', 'totalitario' aplicados a democracias",
+        "Predicciones apocalípticas sin sustento",
+        "Generalizaciones extremas sobre instituciones"
+      ],
+      "severidad": "ALTA"
+    },
+    "T1456": {
+      "nombre": "Creación de granjas de bots para amplificación artificial",
+      "tactica": "amplificar",
+      "descripcion": "Despliegue de cuentas automatizadas para crear la ilusión de apoyo o consenso.",
+      "severidad": "CRITICA"
+    },
+    "T1475": {
+      "nombre": "Inyección de desinformación en medios legítimos",
+      "tactica": "explotar",
+      "descripcion": "Plantar información falsa en medios de comunicación legítimos mediante fuentes fingidas.",
+      "severidad": "CRITICA"
+    },
+    "T1480": {
+      "nombre": "Uso de deepfakes o medios sintéticos",
+      "tactica": "ejecutar",
+      "descripcion": "Creación de contenido audiovisual falso pero realista para suplantar figuras públicas.",
+      "severidad": "CRITICA"
+    },
+    "T1498": {
+      "nombre": "Coordinación inauténtica multiplataforma",
+      "tactica": "amplificar",
+      "descripcion": "Orquestación del mismo mensaje a través de múltiples plataformas simultáneamente.",
+      "severidad": "ALTA"
+    },
+    "T1410": {
+      "nombre": "Falsa atribución para dañar reputación",
+      "tactica": "ejecutar",
+      "descripcion": "Atribuir falsamente declaraciones o acciones a actores legítimos para desacreditarlos.",
+      "severidad": "ALTA"
+    },
+    "T1444": {
+      "nombre": "Explotación de eventos trágicos para agenda política",
+      "tactica": "explotar",
+      "descripcion": "Aprovechar desastres o tragedias para promover narrativas políticas no relacionadas.",
+      "severidad": "ALTA"
+    }
+  },
+  "actores_estatales": {
+    "storm_1516": {
+      "nombre": "Storm-1516 (Rusia / IRA)",
+      "origen": "Rusia",
+      "modus_operandi": "Creación de personas ficticias, uso de think tanks falsos, amplificación de grietas sociales en EE.UU. y Europa.",
+      "tecnicas_frecuentes": ["T1503", "T1544", "T1422", "T1498"],
+      "narrativas_clave": [
+        "Debilitar OTAN y UE",
+        "Socavar confianza en procesos electorales",
+        "Promover narrativas antivacunas",
+        "Explotar tensiones raciales"
+      ]
+    },
+    "spamouflage": {
+      "nombre": "Spamouflage / Dragonbridge (China)",
+      "origen": "China",
+      "modus_operandi": "Redes de cuentas falsas promoviendo narrativas pro-China, atacando críticos, desviando atención de violaciones de DDHH.",
+      "tecnicas_frecuentes": ["T1521", "T1544", "T1498"],
+      "narrativas_clave": [
+        "Ensalzar modelo autoritario chino",
+        "Sembrar dudas sobre democracias occidentales",
+        "Desviar atención de Xinjiang / Hong Kong",
+        "Promover teorías de conspiración sobre origen de COVID-19"
+      ]
+    },
+    "iran_apt": {
+      "nombre": "APT de Irán (Operaciones de influencia)",
+      "origen": "Irán",
+      "modus_operandi": "Suplantación de medios de comunicación, hacking y doxing, campañas anti-Israel y anti-EE.UU.",
+      "tecnicas_frecuentes": ["T1410", "T1422", "T1475", "T1444"],
+      "narrativas_clave": [
+        "Exacerbar conflicto Israel-Palestina",
+        "Atacar a disidentes iraníes en el exilio",
+        "Promover narrativas anti-EE.UU. en Medio Oriente"
+      ]
+    }
+  },
+  "mitigaciones": {
+    "prebunking": {
+      "descripcion": "Inoculación psicológica: advertir sobre la técnica ANTES de que la narrativa se vuelva viral.",
+      "efectividad": "ALTA"
+    },
+    "debunking_sandwich": {
+      "descripcion": "Estructura: Hecho real → Exposición de la falacia → Recordatorio del hecho real.",
+      "efectividad": "MEDIA"
+    },
+    "slow_thinking": {
+      "descripcion": "Promover pensamiento crítico y pausado antes de compartir contenido emocional.",
+      "efectividad": "ALTA"
+    },
+    "source_literacy": {
+      "descripcion": "Educación en identificación de fuentes confiables y verificación cruzada.",
+      "efectividad": "ALTA"
+    }
+  }
+}

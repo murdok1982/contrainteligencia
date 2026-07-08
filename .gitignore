@@ -1,0 +1,43 @@
+# Entorno
+.env
+*.env.local
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Datos
+data/embeddings/*
+data/verified_sources/*
+data/threat_intel/*
+!data/embeddings/.gitkeep
+!data/verified_sources/.gitkeep
+!data/threat_intel/.gitkeep
+
+# Dependencias
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+
+# Logs
+*.log
+logs/
+
+# Docker
+docker/volumes/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Config local
+config/local_*

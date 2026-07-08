@@ -1,0 +1,72 @@
+version: '3.8'
+
+services:
+  ollama:
+    image: ollama/ollama:0.3.14
+    container_name: ollama-contraintel
+    volumes:
+      - ollama_data:/root/.ollama
+    ports:
+      - "11434:11434"
+    deploy:
+      resources:
+        limits:
+          memory: 16G
+        reservations:
+          memory: 4G
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+    networks:
+      - contraintel-net
+
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      tags:
+        - "contrainteligencia-api:1.0.0"
+    container_name: contrainteligencia-api
+    env_file:
+      - ../.env
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+    ports:
+      - "8000:8000"
+    depends_on:
+      ollama:
+        condition: service_healthy
+    volumes:
+      - chroma_data:/app/data/embeddings
+      - ../config:/app/config:ro
+      - ../data/threat_intel:/app/data/threat_intel:ro
+      - ../data/verified_sources:/app/data/verified_sources:ro
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+        reservations:
+          memory: 1G
+    healthcheck:
+      test: ["CMD", "python", "-c", "import http.client; c=http.client.HTTPConnection('localhost:8000'); c.request('GET','/health'); r=c.getresponse(); exit(0) if r.status==200 else exit(1)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+    networks:
+      - contraintel-net
+
+volumes:
+  ollama_data:
+    name: contraintel_ollama_data
+  chroma_data:
+    name: contraintel_chroma_data
+
+networks:
+  contraintel-net:
+    driver: bridge
